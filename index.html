@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ルーレット</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <button
+        id="settingsToggle"
+        class="settings-toggle"
+        type="button"
+        aria-label="候補設定を開く"
+        aria-expanded="false"
+        aria-controls="settingsPanel"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.43h-3.84a.5.5 0 0 0-.5.43l-.36 2.54c-.58.22-1.13.53-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.85a.5.5 0 0 0 .12.63l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.83 14.5a.5.5 0 0 0-.12.63l1.92 3.32c.13.23.41.32.65.22l2.39-.96c.5.41 1.05.72 1.63.94l.36 2.54c.04.25.25.43.5.43h3.84c.25 0 .46-.18.5-.43l.36-2.54c.58-.22 1.13-.53 1.63-.94l2.39.96c.24.1.52.01.65-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+          />
+        </svg>
+      </button>
+
+      <aside id="settingsPanel" class="settings-panel" aria-label="候補設定">
+        <div class="settings-panel__header">
+          <div>
+            <p class="eyebrow">Roulette</p>
+            <h1>候補設定</h1>
+          </div>
+        </div>
+
+        <p class="lead">
+          候補は無制限に追加できます。入力内容はそのままルーレットに反映されます。
+        </p>
+
+        <div class="controls">
+          <div class="controls__header">
+            <h2>候補入力</h2>
+            <button id="addItemButton" class="ghost-button" type="button">+ 追加</button>
+          </div>
+
+          <div id="itemsContainer" class="items"></div>
+        </div>
+      </aside>
+
+      <section class="stage">
+        <div class="result-card">
+          <span class="result-card__label">選択中</span>
+          <div id="resultValue" class="result-card__value">-</div>
+        </div>
+
+        <div class="wheel-area">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel-shell">
+            <div id="wheel" class="wheel" aria-label="ルーレット"></div>
+          </div>
+        </div>
+
+        <div class="actions actions--center">
+          <button id="startButton" class="primary-button" type="button">スタート</button>
+          <button id="stopButton" class="secondary-button" type="button" disabled>ストップ</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
